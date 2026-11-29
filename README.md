@@ -27,7 +27,6 @@
 ![CSS](https://img.shields.io/badge/CSS-1572b6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-f7df1e?style=flat-square&logo=javascript&logoColor=black)
 ![Sem frameworks](https://img.shields.io/badge/sem%20frameworks-ffd6e3?style=flat-square)
-![Feito com Claude Code](https://img.shields.io/badge/feito%20com-Claude%20Code-d97757?style=flat-square)
 
 </div>
 
