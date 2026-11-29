@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ops… essa página sumiu 🙈</title>
+  <meta name="theme-color" content="#fff5f8">
+  <!-- Página de erro: tudo aqui dentro (CSS e JS), porque ela pode
+       aparecer em qualquer endereço errado do site -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("convite-tema"); } catch (e) {}
+      if (t !== "claro" && t !== "escuro") t = matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+      document.documentElement.setAttribute("data-tema", t);
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🙈</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Nunito:wght@600;700;800&display=swap">
+  <style>
+    :root {
+      --rosa: #e8457a; --clara: #ffd6e3; --fundo: #fff5f8; --texto: #4a2b38;
+      --card: #fff; --suave: #8a6b78; --borda: #ffe6ee;
+      color-scheme: only light;
+    }
+    :root[data-tema="escuro"] {
+      --clara: #3b2531; --fundo: #1f181c; --texto: #f7e8ee;
+      --card: #151013; --suave: #ad9fa5; --borda: #592b3c;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100dvh;
+      display: grid; place-items: center; align-content: center; gap: 14px;
+      padding: 24px 16px; overflow-x: hidden;
+      font-family: "Nunito", system-ui, sans-serif; color: var(--texto); text-align: center;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, var(--clara), transparent 60%),
+        radial-gradient(900px 500px at 110% 110%, var(--clara), transparent 55%),
+        var(--fundo);
+    }
+    .card {
+      position: relative; z-index: 1; width: min(100%, 420px); padding: 40px 26px 30px;
+      background: var(--card); border: 1px solid var(--borda); border-radius: 28px;
+      box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--rosa) 50%, transparent);
+    }
+    .emoji { font-size: 72px; line-height: 1; margin-bottom: 14px; display: inline-block; animation: espiar 2.6s ease-in-out infinite; }
+    @keyframes espiar { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateY(-6px); } }
+    .etiqueta { margin: 0 0 8px; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--rosa); }
+    h1 { margin: 0 0 10px; font-family: "Fraunces", Georgia, serif; font-size: clamp(1.8rem, 7vw, 2.3rem); line-height: 1.1; color: var(--rosa); }
+    p.texto { margin: 0 0 24px; font-size: 1.05rem; line-height: 1.5; color: var(--suave); }
+    .botao {
+      display: inline-block; padding: 14px 28px; border-radius: 999px;
+      font-weight: 800; font-size: 1.05rem; color: #fff; text-decoration: none;
+      background: var(--rosa); box-shadow: 0 10px 22px -10px var(--rosa);
+    }
+    .botao:hover { background: color-mix(in srgb, var(--rosa) 80%, black); }
+    .credito { position: relative; z-index: 1; margin: 0; font-size: .82rem; }
+    .credito a { color: var(--suave); font-weight: 700; text-decoration: none; }
+    .credito a:hover { color: var(--rosa); }
+    .coracoes { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .coracoes span { position: absolute; bottom: -40px; color: var(--rosa); animation: subir linear infinite; }
+    @keyframes subir { to { transform: translate(var(--deriva, 0px), -115vh) rotate(20deg); } }
+    @media (prefers-reduced-motion: reduce) { .emoji, .coracoes span { animation: none; } .coracoes { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="coracoes" aria-hidden="true"></div>
+  <main class="card">
+    <div class="emoji" aria-hidden="true">🙈</div>
+    <p class="etiqueta">erro 404</p>
+    <h1>Essa página sumiu…</h1>
+    <p class="texto">…igual eu quando você me olha.<br>Mas o convite continua de pé 💌</p>
+    <a class="botao" id="voltar" href="./">Voltar pro convite</a>
+  </main>
+  <p class="credito"><a href="https://github.com/RyanBragajr" target="_blank" rel="noopener">feito com 💖 por Braguinha</a></p>
+  <script>
+    // no GitHub Pages esta página aparece em qualquer endereço errado,
+    // então o botão aponta pro começo do site
+    (function () {
+      var partes = location.pathname.split("/");
+      if (location.hostname.endsWith("github.io") && partes[1]) document.getElementById("voltar").href = "/" + partes[1] + "/";
+      var caixa = document.querySelector(".coracoes");
+      for (var i = 0; i < 14; i++) {
+        var s = document.createElement("span");
+        s.textContent = "♥";
+        s.style.left = Math.random() * 100 + "%";
+        s.style.fontSize = 10 + Math.random() * 22 + "px";
+        s.style.opacity = (0.12 + Math.random() * 0.3).toFixed(2);
+        s.style.animationDuration = 12 + Math.random() * 14 + "s";
+        s.style.animationDelay = -Math.random() * 26 + "s";
+        s.style.setProperty("--deriva", Math.random() * 80 - 40 + "px");
+        caixa.appendChild(s);
+      }
+    })();
+  </script>
+</body>
+</html>

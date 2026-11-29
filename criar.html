@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Crie o seu convite 💌</title>
+  <meta name="description" content="Monte o seu convite pra chamar alguém pra sair, sem saber programar.">
+  <meta name="author" content="Braguinha (github.com/RyanBragajr)">
+  <meta name="theme-color" content="#fff5f8">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("convite-tema"); } catch (e) {}
+      if (t !== "claro" && t !== "escuro") t = matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+      document.documentElement.setAttribute("data-tema", t);
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="coracoes" aria-hidden="true"></div>
+
+  <div class="ferramentas">
+    <button class="redondo tema" id="tema" type="button" hidden>
+      <svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+
+  <main class="palco palco-largo">
+    <section class="card">
+      <div class="midia-emoji" aria-hidden="true">✍️</div>
+      <p class="etiqueta">faça o seu</p>
+      <h1 class="titulo">Crie o seu convite</h1>
+      <p class="texto">Troque o que quiser e gere um link pra mandar pra quem você quer chamar pra sair. Não precisa saber programar 😉</p>
+
+      <form class="formulario" id="formulario" novalidate>
+        <div class="campo">
+          <label for="f-nome">Seu nome ou apelido</label>
+          <input id="f-nome" type="text" maxlength="40" autocomplete="nickname" placeholder="Ex.: Braguinha">
+          <small>Aparece na mensagem que a pessoa te manda no final.</small>
+        </div>
+        <div class="campo">
+          <label for="f-titulo">A pergunta</label>
+          <input id="f-titulo" type="text" maxlength="80">
+        </div>
+        <div class="campo">
+          <label for="f-texto">Texto embaixo da pergunta</label>
+          <input id="f-texto" type="text" maxlength="160">
+        </div>
+        <div class="campo">
+          <label for="f-frases">Frases do botão "Não" <span>(uma por linha)</span></label>
+          <textarea id="f-frases" rows="4"></textarea>
+        </div>
+        <div class="campo">
+          <label for="f-programas">Programas <span>(um por linha, com emoji na frente)</span></label>
+          <textarea id="f-programas" rows="6"></textarea>
+        </div>
+        <div class="campo">
+          <label for="f-comidas">Comidas <span>(uma por linha, com emoji na frente)</span></label>
+          <textarea id="f-comidas" rows="6"></textarea>
+        </div>
+        <div class="campo">
+          <label for="f-whats">Seu WhatsApp <span>(opcional)</span></label>
+          <input id="f-whats" type="tel" inputmode="numeric" maxlength="20" placeholder="5511987654321">
+          <small>Com DDI e DDD, só números. Se deixar vazio, a pessoa escolhe o seu contato na hora de mandar. Lembre: quem tiver o link consegue ver o número.</small>
+        </div>
+        <div class="linha-dupla">
+          <div class="campo">
+            <label for="f-cor">Cor principal</label>
+            <input id="f-cor" type="color">
+          </div>
+          <div class="campo">
+            <label for="f-tema">Tema</label>
+            <select id="f-tema">
+              <option value="auto">Igual ao celular</option>
+              <option value="claro">Claro</option>
+              <option value="escuro">Escuro</option>
+            </select>
+          </div>
+        </div>
+        <fieldset class="checks">
+          <legend>Telas extras</legend>
+          <label class="aceite"><input type="checkbox" id="f-coragem"><span>"Carregando coragem…" antes da pergunta</span></label>
+          <label class="aceite"><input type="checkbox" id="f-contrato"><span>Contrato fofo com assinatura</span></label>
+        </fieldset>
+        <div class="botoes">
+          <button type="submit" class="botao botao-principal">Gerar meu link 💌</button>
+        </div>
+      </form>
+
+      <div class="resultado" id="resultado" hidden>
+        <label class="rotulo-campo" for="link-gerado">Seu link tá pronto! 🎉</label>
+        <input id="link-gerado" type="text" readonly>
+        <div class="botoes">
+          <button type="button" class="botao botao-principal" id="copiar-link">Copiar link 📋</button>
+          <a class="botao botao-secundario" id="previa" target="_blank" rel="noopener">Ver prévia 👀</a>
+          <button type="button" class="botao botao-secundario" id="compartilhar-link" hidden>Compartilhar</button>
+        </div>
+      </div>
+    </section>
+    <footer class="credito"><a href="https://github.com/RyanBragajr" target="_blank" rel="noopener">feito com 💖 por Braguinha</a></footer>
+  </main>
+
+  <div class="aviso" id="aviso" role="status"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/link.js"></script>
+  <script src="js/criar.js"></script>
+</body>
+</html>
