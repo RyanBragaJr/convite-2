@@ -1,7 +1,9 @@
 // =====================================================================
 //  Convite 2: lógica
+//  © 2026 Braguinha (github.com/RyanBragajr). Todos os direitos reservados.
+//  Uso, cópia ou modificação só com autorização do autor.
+//
 //  O conteúdo vem do config.js. Os extras moram em arquivos próprios:
-//    link.js     -> "Crie o seu convite" (link personalizado)
 //    som.js      -> sons e vibração
 //    clima.js    -> previsão do tempo
 //    agenda.js   -> Google Agenda / iPhone
@@ -11,8 +13,6 @@
   "use strict";
 
   const C = window.CONFIG;
-  // convite feito em "Crie o seu": troca só os textos permitidos
-  const personalizado = window.ConviteLink?.aplicar(C) || "";
 
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -135,7 +135,7 @@
   // ---------------------------------------------------------------
   //  Plano salvo no celular da pessoa (pra contagem quando ela voltar)
   // ---------------------------------------------------------------
-  const CHAVE_PLANO = `convite-plano${personalizado ? `-${personalizado}` : ""}`;
+  const CHAVE_PLANO = "convite-plano";
 
   function salvarPlano() {
     try {
@@ -161,7 +161,7 @@
   function avisar(evento) {
     const a = C.aviso;
     const msg = a?.mensagens?.[evento];
-    if (!a?.ativo || !a.topico || personalizado || !msg) return;
+    if (!a?.ativo || !a.topico || !msg) return;
     // cada aviso vai uma vez só por visita
     try {
       const chave = `convite-avisado-${evento}`;
@@ -504,7 +504,7 @@
       <h1 class="titulo">${esc(t.titulo)}</h1>
       ${t.texto ? `<p class="texto">${esc(t.texto)}</p>` : ""}
       <ol class="clausulas" tabindex="0" aria-label="Cláusulas">
-        ${(t.clausulas || []).map((c) => `<li>${esc(preencher(c))}</li>`).join("")}
+        ${(t.clausulas || []).map((c) => `<li>${comSegredo(esc(preencher(c)))}</li>`).join("")}
       </ol>
       <label class="aceite"><input type="checkbox" id="aceite" ${estado.aceitou ? "checked" : ""}><span>${esc(t.aceite)}</span></label>
       <div class="campo">
@@ -530,8 +530,26 @@
       validar();
     });
     $("#limpar-assinatura", el).addEventListener("click", () => pad.limpar());
+    // texto escondido: toca e aparece
+    $$(".segredo", el).forEach((s) =>
+      s.addEventListener("click", () => {
+        if (s.classList.contains("revelado")) return;
+        s.classList.add("revelado");
+        s.removeAttribute("aria-label");
+        Som.tocar("plim");
+        Som.vibrar(20);
+      })
+    );
     validar();
   }
+
+  // "[[Eu que pago]]" vira um texto borrado que aparece quando a pessoa toca
+  // (recebe o texto já escapado, então não dá pra injetar HTML)
+  const comSegredo = (html) =>
+    html.replace(
+      /\[\[(.+?)\]\]/g,
+      (_, s) => `<button type="button" class="segredo" aria-label="Texto escondido: toque pra ver">${s}</button>`
+    );
 
   function criarAssinatura(canvas, aoMudar) {
     const ctx = canvas.getContext("2d");
@@ -687,8 +705,7 @@
         ${C.agenda?.ativa && window.Agenda && estado.data ? `<button type="button" class="botao botao-secundario" data-acao="agenda"><span aria-hidden="true">📅</span>${esc(at.agenda || "Agenda")}</button>` : ""}
       </div>
       ${t.ps ? `<p class="ps">${esc(t.ps)}</p>` : ""}
-      ${t.mudarPlano ? `<button type="button" class="link" data-acao="mudar">${esc(t.mudarPlano)}</button>` : ""}
-      ${t.linkCriar ? `<p class="criar"><a class="link-criar" href="criar.html">${esc(t.linkCriar)}</a></p>` : ""}`;
+      ${t.mudarPlano ? `<button type="button" class="link" data-acao="mudar">${esc(t.mudarPlano)}</button>` : ""}`;
 
     // assinatura pintada com a cor do texto (acompanha o tema)
     const mini = $(".assinatura-mini", el);
@@ -1395,7 +1412,9 @@
     const el = $("#credito");
     if (!el || !cr?.texto) return;
     const texto = esc(preencher(cr.texto));
-    el.innerHTML = cr.link ? `<a href="${esc(cr.link)}" target="_blank" rel="noopener">${texto}</a>` : texto;
+    el.innerHTML =
+      (cr.link ? `<a href="${esc(cr.link)}" target="_blank" rel="noopener">${texto}</a>` : texto) +
+      (cr.direitos ? `<small class="direitos">${esc(cr.direitos)}</small>` : "");
     el.hidden = false;
   }
 

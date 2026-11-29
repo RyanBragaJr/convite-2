@@ -1,5 +1,8 @@
 // =====================================================================
 //  CONFIGURAÇÃO DO CONVITE 2
+//  © 2026 Braguinha (github.com/RyanBragajr). Todos os direitos reservados.
+//  Uso, cópia ou modificação só com autorização do autor.
+//
 //  Tudo que dá pra personalizar (textos, opções, cores, WhatsApp) está
 //  aqui. Você não precisa mexer no app.js para mudar o conteúdo.
 //
@@ -35,10 +38,11 @@ window.CONFIG = {
   tituloAba: "Tenho uma pergunta pra você 💌",
 
   // Crédito que aparece embaixo do card em todas as telas.
-  // Se você reaproveitar este projeto, mantenha o crédito 🙏
+  // Este projeto é do Braguinha: uso por outras pessoas só com autorização.
   credito: {
     texto: "feito com 💖 por Braguinha",
     link: "https://github.com/RyanBragajr",
+    direitos: "© 2026 Braguinha · todos os direitos reservados",
   },
 
   // ---- Cores --------------------------------------------------------
@@ -245,11 +249,13 @@ window.CONFIG = {
     titulo: "Termos e condições do encontro",
     texto: "Leia com atenção (ou finja, igual todo mundo faz)",
     clausulas: [
-      "É proibido cancelar em cima da hora, exceto em caso de apocalipse zumbi.",
+      // texto entre [[ ]] fica escondido (borrado) até a pessoa tocar nele
+      "É proibido cancelar em cima da hora, exceto caso o mundo esteja acabando.",
       "Celular só pode sair do bolso pra tirar foto.",
       "Risadas são obrigatórias, inclusive nas piadas ruins.",
-      "A conta será decidida com maturidade (ou no par ou ímpar).",
+      "A conta será decidida com maturidade (ou no par ou ímpar). [[Eu que pago]]",
       "Se chover, o encontro continua: só muda o lugar.",
+      "Se for chegar atrasada(o), avise quanto tempo vai atrasar.",
       "Este contrato não vale nada na justiça, mas vale muito pra mim 💖",
     ],
     aceite: "Li e aceito os termos (juro que li)",
@@ -271,8 +277,6 @@ window.CONFIG = {
     },
     // botõezinhos embaixo do WhatsApp
     atalhos: { copiar: "Copiar", ingresso: "Ingresso", agenda: "Agenda" },
-    // link pra página "Crie o seu convite" ("" esconde)
-    linkCriar: "quer mandar um desses pra alguém? crie o seu ✨",
     chuva: true,                          // chuva de corações/pétalas
     botaoWhats: "Mandar no WhatsApp 💬", // "" esconde o botão
     botaoCopiar: "Copiar o plano 📋",     // "" esconde o botão

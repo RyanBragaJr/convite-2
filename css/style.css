@@ -910,8 +910,6 @@ a.botao {
   border-radius: 16px;
 }
 .extras .botao span { font-size: 1.35rem; line-height: 1; }
-.criar { margin: 4px 0 0; }
-.link-criar { font-size: .9rem; font-weight: 700; color: var(--rosa); }
 
 /* ---------- janelinha de baixo (ingresso / agenda) ---------- */
 .folha-fundo {
@@ -977,60 +975,42 @@ a.botao {
 }
 .ingresso-carregando { padding: 40px 0; font-weight: 700; color: var(--texto-suave); }
 
-/* ---------- 11. página "Crie o seu convite" ---------- */
-.palco-largo { width: min(100%, 520px); }
-.formulario { text-align: left; }
-.formulario .campo label span,
-.formulario small { font-weight: 600; color: var(--texto-suave); }
-.formulario small { display: block; margin-top: 6px; font-size: .8rem; line-height: 1.35; }
-.formulario input[type="text"],
-.formulario input[type="tel"],
-.formulario textarea,
-.formulario select,
-.resultado input {
-  width: 100%;
-  padding: 12px 14px;
-  font: inherit;
-  font-weight: 600;
-  color: var(--texto);
-  background: var(--superficie);
-  border: 2px solid var(--borda);
-  border-radius: 14px;
-}
-.formulario textarea { resize: vertical; line-height: 1.5; }
-.formulario input:focus,
-.formulario textarea:focus,
-.formulario select:focus,
-.resultado input:focus {
-  outline: none;
-  border-color: var(--rosa);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--rosa) 15%, transparent);
-}
-.formulario input[type="color"] {
-  width: 100%;
-  height: 50px;
-  padding: 4px;
-  background: var(--superficie);
-  border: 2px solid var(--borda);
-  border-radius: 14px;
-  cursor: pointer;
-}
-.linha-dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.checks { margin: 0 0 18px; padding: 0; border: 0; }
-.checks legend { margin-bottom: 10px; padding: 0; font-weight: 800; font-size: .92rem; }
-.checks .aceite { margin-bottom: 10px; font-weight: 600; }
-.resultado {
-  margin-top: 22px;
-  padding-top: 20px;
-  text-align: left;
-  border-top: 2px dashed var(--borda);
-}
-.resultado[hidden] { display: none; }
-.resultado .rotulo-campo { display: block; margin-bottom: 8px; font-weight: 800; }
-.resultado input { margin-bottom: 14px; font-size: .85rem; }
-
 @media (prefers-reduced-motion: reduce) {
   .envelope { animation: none; }
   .estrelas span, .estrelas i { animation: none; opacity: .7; }
   .barra.travada { animation: none; }
+}
+
+/* ---------- texto escondido no contrato ("Eu que pago") ---------- */
+.segredo {
+  display: inline;
+  margin: 0 2px;
+  padding: 1px 7px;
+  font: inherit;
+  font-weight: 800;
+  color: transparent;
+  text-shadow: 0 0 9px color-mix(in srgb, var(--texto) 95%, transparent);
+  background: color-mix(in srgb, var(--rosa) 14%, transparent);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  transition: color .4s, text-shadow .4s, background-color .4s;
+}
+.segredo:hover { background: color-mix(in srgb, var(--rosa) 24%, transparent); }
+.segredo:focus-visible { outline: 3px solid color-mix(in srgb, var(--rosa) 45%, transparent); outline-offset: 2px; }
+.segredo.revelado {
+  color: var(--rosa);
+  text-shadow: none;
+  cursor: default;
+  user-select: auto;
+  animation: pulsar .5s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* ---------- direitos autorais no rodapé ---------- */
+.credito .direitos {
+  display: block;
+  margin-top: 2px;
+  font-size: .72rem;
+  opacity: .8;
 }

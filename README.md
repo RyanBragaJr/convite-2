@@ -7,11 +7,12 @@
 <a href="https://ryanbragajr.github.io/convite-2/">
   <img src="https://img.shields.io/badge/ABRIR%20O%20CONVITE-e8457a?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Abrir o convite">
 </a>
-<a href="https://ryanbragajr.github.io/convite-2/criar.html">
-  <img src="https://img.shields.io/badge/CRIE%20O%20SEU-7c4dff?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Crie o seu convite">
-</a>
 
 🔗 **https://ryanbragajr.github.io/convite-2/**
+
+![Todos os direitos reservados](https://img.shields.io/badge/©%202026%20Braguinha-todos%20os%20direitos%20reservados-4a2b38?style=flat-square)
+
+> 🔒 **Projeto pessoal.** O código está público só pra visualização: usar, copiar ou modificar só com autorização do autor.
 
 <br>
 
@@ -43,7 +44,7 @@
 | 5 | 🗓️ **Quando** | Dia + período ou horário, com a **previsão do tempo** do dia escolhido |
 | 6 | 🎟️ **Programa** | Cinema, piquenique, esportes, jogar… (pode marcar vários) |
 | 7 | 🍽️ **Comida** | Pizza, japonês, açaí… (pode marcar vários) |
-| 8 | 📜 **Contrato** | Termos e condições engraçados + **assinatura com o dedo** |
+| 8 | 📜 **Contrato** | Termos e condições engraçados (com um **segredo escondido** 🤫) + **assinatura com o dedo** |
 | 9 | 🥰 **É um encontro!** | Contagem regressiva, resumo, dica do tempo, WhatsApp, **ingresso** e **agenda** |
 
 ### 🎁 E ainda tem
@@ -53,7 +54,6 @@
 - 🎟️ **Ingresso do encontro:** uma imagem estilo ingresso de cinema, com picote, assinatura e código de barras, pra salvar ou compartilhar.
 - 📅 **Salvar na agenda:** Google Agenda ou arquivo `.ics` (iPhone, Outlook…), com lembrete 2 horas antes.
 - 🥰 **"Oi de novo!":** quem abre o link depois de responder vê a contagem regressiva em vez de responder tudo outra vez.
-- ✍️ **[Crie o seu convite](https://ryanbragajr.github.io/convite-2/criar.html):** qualquer pessoa troca os textos, programas, comidas e a cor, e gera o próprio link sem saber programar.
 - 🙈 **Página 404 fofa:** *"Essa página sumiu… igual eu quando você me olha"*.
 - 🔔 **Aviso no seu celular** (opcional, vem desligado): notificação pelo app ntfy quando a pessoa abre, diz sim, fecha o plano ou recusa.
 
@@ -74,7 +74,6 @@
 
 - Nenhum número de telefone fica no código. O botão do WhatsApp abre o app e **a própria pessoa escolhe o contato**.
 - O plano fica salvo **só no celular de quem respondeu** (pra mostrar a contagem quando voltar).
-- Os convites do "Crie o seu" guardam tudo **depois do `#` do link**, então nada passa por servidor.
 - A previsão do tempo consulta o [Open-Meteo](https://open-meteo.com/) (grátis, sem cadastro).
 
 ---
@@ -138,12 +137,10 @@ Em 1 ou 2 minutos o link já mostra a versão nova.
 ```
 convite-2/
 ├── index.html      → o convite
-├── criar.html      → "Crie o seu convite"
 ├── 404.html        → página de erro fofa
 ├── css/style.css   → visual (cores, animações, modo escuro, celular)
 ├── js/config.js    → ⭐ textos, opções e cores
 ├── js/app.js       → telas e lógica
-├── js/link.js      → link personalizado do "Crie o seu"
 ├── js/som.js       → sons e vibração
 ├── js/clima.js     → previsão do tempo
 ├── js/agenda.js    → Google Agenda e .ics
@@ -153,13 +150,16 @@ convite-2/
 
 ---
 
-## 📜 Créditos
+## 📜 Direitos autorais
 
 Criado por **Braguinha** ([@RyanBragajr](https://github.com/RyanBragajr)), a partir do [Convite Romântico](https://github.com/RyanBragajr/convite-romantico).
 
-Quer usar pra chamar alguém pra sair? Pode e deve 😄 Só **mantenha os créditos**: o rodapé *"feito com 💖 por Braguinha"* no site e o arquivo [LICENSE](LICENSE). E se der certo, me conta! 💌
+Este é um **projeto pessoal** e **todos os direitos são reservados**. O código está público só pra visualização: **não é permitido usar este site (ou uma cópia dele) pra convidar outras pessoas, nem copiar, modificar ou publicar o código sem a minha autorização**. Os detalhes estão no [LICENSE](LICENSE).
+
+Quer usar alguma coisa daqui? Fale comigo pelo [GitHub](https://github.com/RyanBragajr) antes 🙏
 
 <div align="center">
 <br>
-Feito com 💖 por <a href="https://github.com/RyanBragajr"><b>Braguinha</b></a>
+Feito com 💖 por <a href="https://github.com/RyanBragajr"><b>Braguinha</b></a><br>
+<sub>© 2026 Braguinha · Todos os direitos reservados</sub>
 </div>
