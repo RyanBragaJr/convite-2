@@ -538,6 +538,8 @@
         s.removeAttribute("aria-hidden");
         Som.tocar("plim");
         Som.vibrar(20);
+        // dá um segundinho pra pessoa ler a frase e abre a tela secreta
+        agendar(abrirSegredo, 900);
       })
     );
     validar();
@@ -548,6 +550,22 @@
   // buscando. Recebe o texto já escapado, então não dá pra injetar HTML.
   const comSegredo = (html) =>
     html.replace(/\s*\[\[(.+?)\]\]/g, (_, s) => `<span class="segredo" data-segredo="${s}" aria-hidden="true"></span>`);
+
+  // Tela secreta: sobe depois que a pessoa acha o easter egg
+  function abrirSegredo() {
+    const t = C.contrato?.segredo;
+    if (!t) return;
+    const insta = linkInstagram();
+    abrirFolha(`
+      <p class="folha-titulo">${esc(t.titulo)}</p>
+      ${(t.texto || []).map((p) => `<p class="texto segredo-texto">${esc(p)}</p>`).join("")}
+      <div class="botoes coluna">
+        ${insta && t.instagram ? `<a class="botao botao-secundario" href="${esc(insta)}" target="_blank" rel="noopener">${esc(t.instagram)}</a>` : ""}
+        <button type="button" class="botao botao-principal" data-folha="fechar">${esc(t.botao)}</button>
+      </div>`);
+    Som.tocar("tada");
+    Som.vibrar([40, 30, 80]);
+  }
 
   function criarAssinatura(canvas, aoMudar) {
     const ctx = canvas.getContext("2d");
@@ -696,6 +714,7 @@
       <p class="dica" aria-live="polite"></p>
       <div class="botoes">
         ${t.botaoWhats ? `<button type="button" class="botao botao-principal" data-acao="whats">${esc(t.botaoWhats)}</button>` : ""}
+        ${linkInstagram() && C.instagram?.botao ? `<a class="botao botao-secundario" href="${esc(linkInstagram())}" target="_blank" rel="noopener">${esc(C.instagram.botao)}</a>` : ""}
       </div>
       <div class="extras">
         ${t.botaoCopiar ? `<button type="button" class="botao botao-secundario" data-acao="copiar"><span aria-hidden="true">📋</span>${esc(at.copiar || "Copiar")}</button>` : ""}
@@ -1033,6 +1052,12 @@
     window.open(url, "_blank", "noopener");
   }
 
+  // link do perfil no Instagram (config.instagram.usuario); "" se não tiver
+  const linkInstagram = () => {
+    const usuario = String(C.instagram?.usuario || "").replace(/^@/, "").trim();
+    return usuario ? `https://www.instagram.com/${encodeURIComponent(usuario)}/` : "";
+  };
+
   async function copiarPlano() {
     const texto = mensagem();
     try {
@@ -1075,7 +1100,7 @@
     }, 250);
   }
   folha.addEventListener("click", (e) => {
-    if (e.target === folha || e.target.closest(".folha-fechar")) fecharFolha();
+    if (e.target === folha || e.target.closest(".folha-fechar, [data-folha='fechar']")) fecharFolha();
   });
   addEventListener("keydown", (e) => e.key === "Escape" && !folha.hidden && fecharFolha());
 
@@ -1410,8 +1435,11 @@
     const el = $("#credito");
     if (!el || !cr?.texto) return;
     const texto = esc(preencher(cr.texto));
+    const insta = linkInstagram();
+    const arroba = String(C.instagram?.usuario || "").replace(/^@/, "").trim();
     el.innerHTML =
       (cr.link ? `<a href="${esc(cr.link)}" target="_blank" rel="noopener">${texto}</a>` : texto) +
+      (insta ? `<span class="sep" aria-hidden="true">·</span><a href="${esc(insta)}" target="_blank" rel="noopener">📸 @${esc(arroba)}</a>` : "") +
       (cr.direitos ? `<small class="direitos">${esc(cr.direitos)}</small>` : "");
     el.hidden = false;
   }

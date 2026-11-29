@@ -45,6 +45,9 @@ window.CONFIG = {
     direitos: "© 2026 Braguinha · todos os direitos reservados",
   },
 
+  // Seu Instagram (aparece no rodapé, no final e na tela secreta). "" esconde.
+  instagram: { usuario: "ryan.bragajr", botao: "Me chama no Insta 📸" },
+
   // ---- Cores --------------------------------------------------------
   cores: {
     principal: "#e8457a", // botões, títulos, corações
@@ -211,7 +214,7 @@ window.CONFIG = {
       { emoji: "🏋️", nome: "Academia" },
       { emoji: "🖼️", nome: "Exposição" },
       { emoji: "🎮", nome: "Jogar" },
-      { emoji: "🌅", nome: "Pôr do sol" },
+      { emoji: "🏖️", nome: "Praia" },
       { emoji: "🤝", nome: "Decidimos juntos" },
     ],
     botao: "É isso →",
@@ -231,9 +234,12 @@ window.CONFIG = {
       { emoji: "🍔", nome: "Hambúrguer" },
       { emoji: "🍝", nome: "Massa" },
       { emoji: "🌮", nome: "Mexicano" },
-      { emoji: "🍜", nome: "Ramen" },
+      { emoji: "🍜", nome: "Lamen" },
       { emoji: "🥩", nome: "Churrasco" },
+      { emoji: "🫕", nome: "Fondue" },
+      { emoji: "☕", nome: "Café" },
       { emoji: "🍧", nome: "Açaí" },
+      { emoji: "🍦", nome: "Sorvete" },
       { emoji: "🧁", nome: "Docinhos" },
     ],
     botao: "Bora comer →",
@@ -253,7 +259,7 @@ window.CONFIG = {
       "É proibido cancelar em cima da hora, exceto caso o mundo esteja acabando.",
       "Celular só pode sair do bolso pra tirar foto.",
       "Risadas são obrigatórias, inclusive nas piadas ruins.",
-      "A conta será decidida com maturidade (ou no par ou ímpar). [[Eu que pago]]",
+      "A conta será decidida com maturidade: no par eu pago, no ímpar também 😌 [[Curiosa, né? 👀]]",
       "Se chover, o encontro continua: só muda o lugar.",
       "Se for chegar atrasada(o), avise quanto tempo vai atrasar.",
       "Este contrato não vale nada na justiça, mas vale muito pra mim 💖",
@@ -262,6 +268,16 @@ window.CONFIG = {
     rotuloAssinatura: "Assine aqui com o dedo ✍️",
     limpar: "apagar",
     botao: "Assinar e fechar →",
+    // tela secreta que abre quando a pessoa acha o easter egg da cláusula 4
+    segredo: {
+      titulo: "🔓 Segredo desbloqueado!",
+      texto: [
+        "Pouca gente repara nos detalhes… mas você reparou. Ler as letras miúdas e procurar o que estava escondido diz muito sobre você.",
+        "E eu prometo prestar a mesma atenção em quem teve esse cuidado comigo 💖",
+      ],
+      instagram: "me chama no direct 😉",
+      botao: "Voltar pro contrato",
+    },
   },
 
   // ---- 7. Final -----------------------------------------------------
@@ -319,7 +335,7 @@ window.CONFIG = {
     cidade: "São Paulo",
     latitude: -23.55,
     longitude: -46.63,
-    programasAoAr: ["Piquenique", "Pôr do sol", "Esportes"], // pra dar dica se chover
+    programasAoAr: ["Piquenique", "Praia", "Esportes"], // pra dar dica se chover
   },
 
   // ---- Salvar na agenda ---------------------------------------------
