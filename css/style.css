@@ -981,31 +981,6 @@ a.botao {
   .barra.travada { animation: none; }
 }
 
-/* ---------- texto escondido no contrato ("Eu que pago") ---------- */
-.segredo {
-  display: inline;
-  margin: 0 2px;
-  padding: 1px 7px;
-  font: inherit;
-  font-weight: 800;
-  color: transparent;
-  text-shadow: 0 0 9px color-mix(in srgb, var(--texto) 95%, transparent);
-  background: color-mix(in srgb, var(--rosa) 14%, transparent);
-  border: 0;
-  border-radius: 6px;
-  cursor: pointer;
-  user-select: none;
-  transition: color .4s, text-shadow .4s, background-color .4s;
-}
-.segredo:hover { background: color-mix(in srgb, var(--rosa) 24%, transparent); }
-.segredo:focus-visible { outline: 3px solid color-mix(in srgb, var(--rosa) 45%, transparent); outline-offset: 2px; }
-.segredo.revelado {
-  color: var(--rosa);
-  text-shadow: none;
-  cursor: default;
-  user-select: auto;
-  animation: pulsar .5s cubic-bezier(.34, 1.56, .64, 1);
-}
 
 /* ---------- direitos autorais no rodapé ---------- */
 .credito .direitos {
@@ -1013,4 +988,29 @@ a.botao {
   margin-top: 2px;
   font-size: .72rem;
   opacity: .8;
+}
+
+/* ---------- easter egg no contrato ("Eu que pago") ----------
+   Totalmente invisível: parece só o espacinho no fim da cláusula 4.
+   Se a pessoa tocar ali sem querer, a frase aparece. */
+.segredo {
+  display: block;
+  min-height: 1.45em;
+  margin: 0 -10px -4px;
+  padding: 0 10px 4px;
+  font-weight: 800;
+  cursor: inherit;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.segredo::after {
+  content: attr(data-segredo);
+  display: inline-block;
+  color: transparent;
+  transition: color .6s;
+}
+.segredo.revelado::after {
+  color: var(--rosa);
+  animation: pulsar .5s cubic-bezier(.34, 1.56, .64, 1);
 }

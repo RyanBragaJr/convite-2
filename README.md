@@ -44,7 +44,7 @@
 | 5 | 🗓️ **Quando** | Dia + período ou horário, com a **previsão do tempo** do dia escolhido |
 | 6 | 🎟️ **Programa** | Cinema, piquenique, esportes, jogar… (pode marcar vários) |
 | 7 | 🍽️ **Comida** | Pizza, japonês, açaí… (pode marcar vários) |
-| 8 | 📜 **Contrato** | Termos e condições engraçados (com um **segredo escondido** 🤫) + **assinatura com o dedo** |
+| 8 | 📜 **Contrato** | Termos e condições engraçados (com um **easter egg** 🤫) + **assinatura com o dedo** |
 | 9 | 🥰 **É um encontro!** | Contagem regressiva, resumo, dica do tempo, WhatsApp, **ingresso** e **agenda** |
 
 ### 🎁 E ainda tem

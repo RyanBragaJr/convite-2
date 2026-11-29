@@ -530,12 +530,12 @@
       validar();
     });
     $("#limpar-assinatura", el).addEventListener("click", () => pad.limpar());
-    // texto escondido: toca e aparece
+    // easter egg: só aparece se a pessoa tocar (sem querer) bem ali
     $$(".segredo", el).forEach((s) =>
       s.addEventListener("click", () => {
         if (s.classList.contains("revelado")) return;
         s.classList.add("revelado");
-        s.removeAttribute("aria-label");
+        s.removeAttribute("aria-hidden");
         Som.tocar("plim");
         Som.vibrar(20);
       })
@@ -543,13 +543,11 @@
     validar();
   }
 
-  // "[[Eu que pago]]" vira um texto borrado que aparece quando a pessoa toca
-  // (recebe o texto já escapado, então não dá pra injetar HTML)
+  // "[[Eu que pago]]" vira um easter egg invisível: a frase nem fica no
+  // texto da página (só no CSS), então não dá pra achar selecionando ou
+  // buscando. Recebe o texto já escapado, então não dá pra injetar HTML.
   const comSegredo = (html) =>
-    html.replace(
-      /\[\[(.+?)\]\]/g,
-      (_, s) => `<button type="button" class="segredo" aria-label="Texto escondido: toque pra ver">${s}</button>`
-    );
+    html.replace(/\s*\[\[(.+?)\]\]/g, (_, s) => `<span class="segredo" data-segredo="${s}" aria-hidden="true"></span>`);
 
   function criarAssinatura(canvas, aoMudar) {
     const ctx = canvas.getContext("2d");
