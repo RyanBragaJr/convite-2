@@ -1,6 +1,6 @@
 // =====================================================================
 //  Convite 2: lógica
-//  © 2026 Braguinha (github.com/RyanBragajr). Todos os direitos reservados.
+//  © 2026 Braguinha (github.com/RyanBragaJr). Todos os direitos reservados.
 //  Uso, cópia ou modificação só com autorização do autor.
 //
 //  O conteúdo vem do config.js. Os extras moram em arquivos próprios:

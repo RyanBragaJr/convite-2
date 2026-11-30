@@ -2,7 +2,7 @@
 
 # 💌 Convite 2
 
-**A versão turbinada do [Convite Romântico](https://github.com/RyanBragajr/convite-romantico): envelope que abre, contrato com assinatura, ingresso, agenda, previsão do tempo e muito mais.**
+**A versão turbinada do [Convite Romântico](https://github.com/RyanBragaJr/convite-romantico): envelope que abre, contrato com assinatura, ingresso, agenda, previsão do tempo e muito mais.**
 
 <a href="https://ryanbragajr.github.io/convite-2/">
   <img src="https://img.shields.io/badge/ABRIR%20O%20CONVITE-e8457a?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Abrir o convite">
@@ -151,14 +151,14 @@ convite-2/
 
 ## 📜 Direitos autorais
 
-Criado por **Braguinha** ([@RyanBragajr](https://github.com/RyanBragajr)), a partir do [Convite Romântico](https://github.com/RyanBragajr/convite-romantico).
+Criado por **Braguinha** ([@RyanBragaJr](https://github.com/RyanBragaJr)), a partir do [Convite Romântico](https://github.com/RyanBragaJr/convite-romantico).
 
 Este é um **projeto pessoal** e **todos os direitos são reservados**. O código está público só pra visualização: **não é permitido usar este site (ou uma cópia dele) pra convidar outras pessoas, nem copiar, modificar ou publicar o código sem a minha autorização**. Os detalhes estão no [LICENSE](LICENSE).
 
-Quer usar alguma coisa daqui? Fale comigo pelo [GitHub](https://github.com/RyanBragajr) antes 🙏
+Quer usar alguma coisa daqui? Fale comigo pelo [GitHub](https://github.com/RyanBragaJr) antes 🙏
 
 <div align="center">
 <br>
-Feito com 💖 por <a href="https://github.com/RyanBragajr"><b>Braguinha</b></a><br>
+Feito com 💖 por <a href="https://github.com/RyanBragaJr"><b>Braguinha</b></a><br>
 <sub>© 2026 Braguinha · Todos os direitos reservados</sub>
 </div>

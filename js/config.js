@@ -1,6 +1,6 @@
 // =====================================================================
 //  CONFIGURAÇÃO DO CONVITE 2
-//  © 2026 Braguinha (github.com/RyanBragajr). Todos os direitos reservados.
+//  © 2026 Braguinha (github.com/RyanBragaJr). Todos os direitos reservados.
 //  Uso, cópia ou modificação só com autorização do autor.
 //
 //  Tudo que dá pra personalizar (textos, opções, cores, WhatsApp) está
@@ -41,7 +41,7 @@ window.CONFIG = {
   // Este projeto é do Braguinha: uso por outras pessoas só com autorização.
   credito: {
     texto: "feito com 💖 por Braguinha",
-    link: "https://github.com/RyanBragajr",
+    link: "https://github.com/RyanBragaJr",
     direitos: "© 2026 Braguinha · todos os direitos reservados",
   },
 
