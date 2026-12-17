@@ -23,7 +23,8 @@
 
   // Respostas da pessoa
   // hora = horário exato ("19:30") | periodo = nome do período ("À noite")
-  const ESTADO_VAZIO = { data: "", hora: "", periodo: "", programa: [], comida: [], aceitou: false, assinatura: "" };
+  // segredo = achou o easter egg do contrato (aí a mensagem do WhatsApp ganha o P.S.)
+  const ESTADO_VAZIO = { data: "", hora: "", periodo: "", programa: [], comida: [], aceitou: false, assinatura: "", segredo: false };
   const estado = structuredClone(ESTADO_VAZIO);
 
   // coisas pra desligar quando sai da tela (timers da barra, da contagem…)
@@ -536,6 +537,7 @@
         if (s.classList.contains("revelado")) return;
         s.classList.add("revelado");
         s.removeAttribute("aria-hidden");
+        estado.segredo = true;
         Som.tocar("plim");
         Som.vibrar(20);
         // dá um segundinho pra pessoa ler a frase e abre a tela secreta
@@ -1044,7 +1046,9 @@
     }
   });
 
-  const mensagem = () => preencher(C.final.mensagem);
+  // O P.S. do segredo só entra se a pessoa achou o easter egg: quem não achou não recebe pista
+  const mensagem = () =>
+    preencher(C.final.mensagem) + (estado.segredo && C.final.mensagemSegredo ? `\n\n${preencher(C.final.mensagemSegredo)}` : "");
 
   function abrirWhats(texto) {
     const numero = String(C.whatsapp || "").replace(/\D/g, "");

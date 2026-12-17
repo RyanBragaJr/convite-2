@@ -259,7 +259,9 @@ window.CONFIG = {
       "É proibido cancelar em cima da hora, exceto caso o mundo esteja acabando.",
       "Celular só pode sair do bolso pra tirar foto.",
       "Risadas são obrigatórias, inclusive nas piadas ruins.",
-      "A conta será decidida com maturidade: no par eu pago, no ímpar também 😌 [[Curiosa, né? 👀]]",
+      "A conta será decidida com maturidade: no par eu pago, no ímpar também 😌",
+      // o segredo é uma cláusula inteira escondida: aparece só o número, com o espaço vazio do lado
+      "[[Curiosa, né? 👀]]",
       "Se chover, o encontro continua: só muda o lugar.",
       "Se for chegar atrasada(o), avise quanto tempo vai atrasar.",
       "Este contrato não vale nada na justiça, mas vale muito pra mim 💖",
@@ -268,7 +270,7 @@ window.CONFIG = {
     rotuloAssinatura: "Assine aqui com o dedo ✍️",
     limpar: "apagar",
     botao: "Assinar e fechar →",
-    // tela secreta que abre quando a pessoa acha o easter egg da cláusula 4
+    // tela secreta que abre quando a pessoa acha o easter egg da cláusula 5
     segredo: {
       titulo: "🔓 Segredo desbloqueado!",
       texto: [
@@ -307,6 +309,8 @@ window.CONFIG = {
       "🎉 Programa: {programa}\n" +
       "🍴 Comida: {comida}\n\n" +
       "Mal posso esperar! 🥰",
+    // Linha extra no fim da mensagem, só se a pessoa achou o segredo do contrato ("" desliga):
+    mensagemSegredo: "🔓 P.S.: achei o segredo do contrato 👀",
   },
 
   // ---- Contagem regressiva ------------------------------------------

@@ -991,7 +991,7 @@ a.botao {
 }
 
 /* ---------- easter egg no contrato ("Eu que pago") ----------
-   Totalmente invisível: parece só o espacinho no fim da cláusula 4.
+   Totalmente invisível: parece uma cláusula 5 em branco.
    Se a pessoa tocar ali sem querer, a frase aparece. */
 .segredo {
   display: block;
