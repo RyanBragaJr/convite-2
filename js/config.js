@@ -302,10 +302,11 @@ window.CONFIG = {
     // Mensagem que vai para o WhatsApp e para o "copiar":
     mensagem:
       "Oi, {seuNome}! Respondi o seu convite 💌\n\n" +
-      "✅ Topei sair com você!\n" +
-      "🗓️ {data}, {horario}\n" +
-      "🎟️ {programa}\n" +
-      "🍽️ {comida}",
+      "✅ Topei sair com você!\n\n" +
+      "📅 Quando: {data}, {horario}\n" +
+      "🎉 Programa: {programa}\n" +
+      "🍴 Comida: {comida}\n\n" +
+      "Mal posso esperar! 🥰",
   },
 
   // ---- Contagem regressiva ------------------------------------------

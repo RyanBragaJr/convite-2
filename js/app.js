@@ -1048,7 +1048,9 @@
 
   function abrirWhats(texto) {
     const numero = String(C.whatsapp || "").replace(/\D/g, "");
-    const url = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+    // Direto no api.whatsapp.com: o redirecionamento do wa.me troca cada emoji por "�"
+    const fone = numero ? `phone=${numero}&` : "";
+    const url = `https://api.whatsapp.com/send?${fone}text=${encodeURIComponent(texto)}`;
     window.open(url, "_blank", "noopener");
   }
 
